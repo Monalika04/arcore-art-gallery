@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ARCore Virtual Art Gallery</title>
+    <meta name="description" content="Experience famous artworks in your space with ARCore">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Three.js ES Modules Import Map -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- AR Entry Screen -->
+    <div id="ar-entry" class="screen active">
+        <div class="content">
+            <h1>🎨 AR Art Gallery</h1>
+            <p>Bring famous masterpieces into your space</p>
+            
+            <div class="gallery-preview">
+                <div class="preview-item">🖼️ Starry Night</div>
+                <div class="preview-item">🎭 Mona Lisa</div>
+                <div class="preview-item">🌊 Great Wave</div>
+            </div>
+            
+            <button id="start-ar" class="ar-button">
+                <span>Start AR Experience</span>
+                <div class="button-glow"></div>
+            </button>
+            
+            <div class="device-check" id="device-status">
+                <span id="arcore-status">Checking ARCore support...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AR Interface -->
+    <div id="ar-interface" class="screen">
+        <canvas id="ar-canvas"></canvas>
+        
+        <!-- AR Controls -->
+        <div class="ar-controls">
+            <div class="top-controls">
+                <button id="exit-ar" class="control-button">✕</button>
+                <div class="artwork-counter">
+                    <span id="placed-count">0</span> / 3 artworks placed
+                </div>
+            </div>
+            
+            <div class="bottom-controls">
+                <div class="instruction-text" id="instruction">
+                    Point your camera at a flat surface
+                </div>
+                
+                <div class="artwork-selector" id="artwork-selector">
+                    <div class="selector-item active" data-artwork="0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/320px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night">
+                        <span>Starry Night</span>
+                    </div>
+                    <div class="selector-item" data-artwork="1">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/320px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="Mona Lisa">
+                        <span>Mona Lisa</span>
+                    </div>
+                    <div class="selector-item" data-artwork="2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/320px-The_Great_Wave_off_Kanagawa.jpg" alt="Great Wave">
+                        <span>Great Wave</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Artwork Information Panel -->
+        <div class="artwork-info" id="artwork-info">
+            <div class="info-content">
+                <button class="close-info" id="close-info">✕</button>
+                <h3 id="artwork-title"></h3>
+                <p id="artwork-artist"></p>
+                <p id="artwork-description"></p>
+                <div class="info-actions">
+                    <button id="remove-artwork">Remove</button>
+                    <button id="share-artwork">Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="overlay">
+        <div class="spinner"></div>
+        <p>Initializing AR...</p>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="error-screen" class="overlay" style="display: none;">
+        <div class="error-content">
+            <h2>AR Not Available</h2>
+            <p id="error-message"></p>
+            <button id="retry-ar">Retry</button>
+        </div>
+    </div>
+
+    <!-- Changed to module script -->
+    <script type="module" src="ar-gallery.js"></script>
+</body>
+</html>

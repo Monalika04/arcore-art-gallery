@@ -1,0 +1,10 @@
+{
+    "name": "ARCore Virtual Art Gallery",
+    "short_name": "AR Gallery",
+    "description": "Experience famous artworks in your space with ARCore",
+    "start_url": "/",
+    "display": "fullscreen",
+    "orientation": "portrait",
+    "theme_color": "#1a1a1a",
+    "background_color": "#000000"
+}
